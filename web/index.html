@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="description" content="Global purchasing-power and job-offer simulator showing what a paycheck buys after local taxes, housing, living costs, and currency exchange.">
+  <title>Real Pay Atlas — Global Purchasing-Power &amp; Offer Simulator</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <img src="icons/icon.svg" alt="" class="brand-icon" width="38" height="38">
+        <div>
+          <h1 class="brand-title">Real Pay Atlas</h1>
+          <p class="brand-sub">What your paycheck actually buys after tax, rent, and FX</p>
+        </div>
+      </div>
+      <div class="fx-cluster">
+        <span id="fx-badge" class="fx-badge fx-loading" title="Currency exchange rate source">Loading FX…</span>
+        <button id="fx-refresh-btn" class="btn-ghost btn-sm" type="button" aria-label="Refresh exchange rates">Refresh FX</button>
+      </div>
+    </div>
+    <nav class="container nav-tabs" aria-label="Main sections">
+      <button class="nav-tab active" data-tab="compare" type="button">Compare Offers</button>
+      <button class="nav-tab" data-tab="charts" type="button">Equivalent &amp; Charts</button>
+      <button class="nav-tab" data-tab="explorer" type="button">City Explorer <span class="pill-count" id="city-count-pill">36</span></button>
+      <button class="nav-tab" data-tab="saved" type="button">Presets &amp; Saved <span class="pill-count" id="saved-count-pill">0</span></button>
+    </nav>
+  </header>
+
+  <main class="container main-content">
+    <!-- Persistent Lifestyle Bar (shared across Compare & Charts) -->
+    <section id="lifestyle-bar" class="card lifestyle-bar" aria-label="Lifestyle and savings controls">
+      <div class="lifestyle-group">
+        <label class="control-label">Housing</label>
+        <div class="segmented" role="group" aria-label="Housing tier" data-control="housing">
+          <button type="button" data-value="roommate">Roommate</button>
+          <button type="button" data-value="studio">Studio</button>
+          <button type="button" data-value="oneBed" class="active">1-Bedroom</button>
+        </div>
+      </div>
+      <div class="lifestyle-group">
+        <label class="control-label">Commute</label>
+        <div class="segmented" role="group" aria-label="Commute mode" data-control="commute">
+          <button type="button" data-value="transit" class="active">Transit</button>
+          <button type="button" data-value="car">Car</button>
+        </div>
+      </div>
+      <div class="lifestyle-group">
+        <label class="control-label">Dining</label>
+        <div class="segmented" role="group" aria-label="Dining habits" data-control="dining">
+          <button type="button" data-value="cook">Mostly Cook</button>
+          <button type="button" data-value="balanced" class="active">Balanced</button>
+          <button type="button" data-value="dineOut">Dine Out</button>
+        </div>
+      </div>
+      <div class="lifestyle-group slider-group">
+        <div class="slider-header">
+          <label class="control-label" for="savings-target-slider">Monthly Savings Goal</label>
+          <strong id="savings-target-readout" class="num">$1,500 / mo</strong>
+        </div>
+        <input id="savings-target-slider" type="range" min="0" max="6000" step="100" value="1500">
+      </div>
+    </section>
+
+    <!-- VIEW 1: COMPARE OFFERS -->
+    <section id="view-compare" class="view active">
+      <div class="offers-grid">
+        <!-- Offer A -->
+        <div class="card offer-card offer-a">
+          <div class="offer-card-head">
+            <span class="offer-tag tag-a">Offer A</span>
+            <span id="meta-a" class="offer-meta">USD · United States</span>
+          </div>
+          <div class="offer-inputs">
+            <div class="field">
+              <label for="city-a">City</label>
+              <select id="city-a"></select>
+            </div>
+            <div class="field">
+              <label for="salary-a">Annual Gross (<span id="cur-a">USD</span>)</label>
+              <input id="salary-a" type="number" min="0" step="1000" value="125000">
+            </div>
+          </div>
+          <p id="tagline-a" class="city-tagline"></p>
+          <div class="offer-kpis" id="kpis-a"></div>
+        </div>
+
+        <!-- Swap button on desktop / mobile -->
+        <div class="swap-col">
+          <button id="swap-btn" class="swap-btn" type="button" title="Swap Offer A and Offer B" aria-label="Swap offers">⇄</button>
+        </div>
+
+        <!-- Offer B -->
+        <div class="card offer-card offer-b">
+          <div class="offer-card-head">
+            <span class="offer-tag tag-b">Offer B</span>
+            <span id="meta-b" class="offer-meta">USD · United States</span>
+          </div>
+          <div class="offer-inputs">
+            <div class="field">
+              <label for="city-b">City</label>
+              <select id="city-b"></select>
+            </div>
+            <div class="field">
+              <label for="salary-b">Annual Gross (<span id="cur-b">USD</span>)</label>
+              <input id="salary-b" type="number" min="0" step="1000" value="105000">
+            </div>
+          </div>
+          <p id="tagline-b" class="city-tagline"></p>
+          <div class="offer-kpis" id="kpis-b"></div>
+        </div>
+      </div>
+
+      <!-- Verdict Banner -->
+      <section class="card verdict-card" id="verdict-card"></section>
+
+      <!-- Itemized Monthly Cost Table -->
+      <section class="card table-card">
+        <div class="card-head-row">
+          <div>
+            <h2 class="section-title">Monthly Paycheck &amp; Expense Breakdown</h2>
+            <p class="section-sub">Local currency values alongside USD equivalents using active FX rates</p>
+          </div>
+          <div class="save-inline">
+            <input id="save-name-input" type="text" placeholder="Label this comparison…" maxlength="60">
+            <button id="save-compare-btn" class="btn-primary" type="button">Save Comparison</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="breakdown-table" id="breakdown-table">
+            <thead>
+              <tr>
+                <th>Line Item (Monthly)</th>
+                <th class="num" id="th-a">Offer A</th>
+                <th class="num" id="th-b">Offer B</th>
+                <th class="num">Difference (USD)</th>
+              </tr>
+            </thead>
+            <tbody id="breakdown-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+
+    <!-- VIEW 2: EQUIVALENT SALARY & CHARTS -->
+    <section id="view-charts" class="view">
+      <div class="equiv-grid" id="equiv-grid"></div>
+
+      <div class="charts-grid">
+        <section class="card chart-card">
+          <h2 class="section-title">Monthly Paycheck Allocation (USD)</h2>
+          <p class="section-sub">Where every dollar of gross monthly income goes in each city</p>
+          <div id="stacked-chart-wrap" class="svg-wrap"></div>
+          <div class="chart-legend" id="stacked-legend"></div>
+        </section>
+
+        <section class="card chart-card">
+          <h2 class="section-title">Hours of Work to Pay Rent</h2>
+          <p class="section-sub">Based on 160 net work hours per month for your chosen housing tier</p>
+          <div id="rent-hours-wrap" class="svg-wrap"></div>
+          <div id="rent-hours-notes" class="chart-notes"></div>
+        </section>
+      </div>
+
+      <section class="card chart-card">
+        <h2 class="section-title">Monthly Savings Goal Check</h2>
+        <p class="section-sub">Comparing each city's leftover cash against your target savings or debt paydown</p>
+        <div id="goal-bars-wrap"></div>
+      </section>
+    </section>
+
+    <!-- VIEW 3: CITY EXPLORER -->
+    <section id="view-explorer" class="view">
+      <section class="card explorer-controls">
+        <div class="explorer-filters">
+          <input id="explorer-search" type="search" placeholder="Search city, country, or currency (e.g. Tokyo, EUR, Canada)…">
+          <div class="segmented" id="region-filters" role="group" aria-label="Filter by region">
+            <button type="button" data-region="ALL" class="active">All</button>
+            <button type="button" data-region="US">US</button>
+            <button type="button" data-region="Europe">Europe</button>
+            <button type="button" data-region="Asia-Pacific">Asia-Pacific</button>
+            <button type="button" data-region="Americas">Americas</button>
+          </div>
+          <select id="explorer-sort" aria-label="Sort cities">
+            <option value="leftoverDesc">Highest Leftover (USD)</option>
+            <option value="rentHoursAsc">Fewest Hours to Pay Rent</option>
+            <option value="taxAsc">Lowest Effective Tax</option>
+            <option value="rentAsc">Lowest Rent (USD)</option>
+            <option value="nameAsc">City Name (A–Z)</option>
+          </select>
+        </div>
+        <p class="section-sub" id="explorer-summary">Showing all 36 cities at local median salary under your active lifestyle settings.</p>
+      </section>
+
+      <div class="explorer-grid" id="explorer-grid"></div>
+    </section>
+
+    <!-- VIEW 4: PRESETS & SAVED -->
+    <section id="view-saved" class="view">
+      <section class="card">
+        <div class="card-head-row">
+          <div>
+            <h2 class="section-title">Starter Scenarios</h2>
+            <p class="section-sub">One-click real-world job and relocation matchups</p>
+          </div>
+        </div>
+        <div class="presets-grid" id="presets-grid"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-head-row">
+          <div>
+            <h2 class="section-title">Your Saved Comparisons</h2>
+            <p class="section-sub">Stored locally in your browser via localStorage</p>
+          </div>
+          <button id="clear-saved-btn" class="btn-ghost btn-sm" type="button">Clear All</button>
+        </div>
+        <div id="saved-list" class="saved-list"></div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Real Pay Atlas · ClayFolks · MIT License</span>
+      <span>Tax brackets and living costs are benchmark estimates for comparison, not formal tax advice.</span>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
