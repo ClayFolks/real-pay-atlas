@@ -1,0 +1,24 @@
+{
+  "name": "real-pay-atlas",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Compare what a paycheck actually buys across 36 global cities after taxes, housing, living costs, and currency exchange.",
+  "license": "MIT",
+  "type": "module",
+  "homepage": "https://clayfolks.github.io/real-pay-atlas/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ClayFolks/real-pay-atlas.git"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node api/server.js",
+    "sync": "node scripts/sync-data.mjs",
+    "test": "node --test \"tests/**/*.test.mjs\""
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
