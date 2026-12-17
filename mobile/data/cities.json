@@ -1,0 +1,1842 @@
+[
+  {
+    "id": "nyc",
+    "name": "New York",
+    "country": "United States",
+    "countryCode": "US",
+    "region": "US",
+    "currency": "USD",
+    "symbol": "$",
+    "medianSalary": 115000,
+    "tagline": "Highest US nominal pay paired with steep housing and city income tax.",
+    "tax": {
+      "standardDeduction": 15000,
+      "brackets": [
+        {
+          "upTo": 11925,
+          "rate": 0.1
+        },
+        {
+          "upTo": 48475,
+          "rate": 0.12
+        },
+        {
+          "upTo": 103350,
+          "rate": 0.22
+        },
+        {
+          "upTo": 197300,
+          "rate": 0.24
+        },
+        {
+          "upTo": 250525,
+          "rate": 0.32
+        },
+        {
+          "upTo": 626350,
+          "rate": 0.35
+        },
+        {
+          "upTo": null,
+          "rate": 0.37
+        }
+      ],
+      "socialRate": 0.0765,
+      "socialCap": 176100,
+      "localRate": 0.096
+    },
+    "costs": {
+      "housing": {
+        "roommate": 1750,
+        "studio": 2850,
+        "oneBed": 3650
+      },
+      "groceries": 520,
+      "transit": 132,
+      "car": 860,
+      "utilities": 210,
+      "dining": 580
+    }
+  },
+  {
+    "id": "sf",
+    "name": "San Francisco",
+    "country": "United States",
+    "countryCode": "US",
+    "region": "US",
+    "currency": "USD",
+    "symbol": "$",
+    "medianSalary": 135000,
+    "tagline": "Top tech compensation offset by Bay Area rents and California state tax.",
+    "tax": {
+      "standardDeduction": 15000,
+      "brackets": [
+        {
+          "upTo": 11925,
+          "rate": 0.1
+        },
+        {
+          "upTo": 48475,
+          "rate": 0.12
+        },
+        {
+          "upTo": 103350,
+          "rate": 0.22
+        },
+        {
+          "upTo": 197300,
+          "rate": 0.24
+        },
+        {
+          "upTo": 250525,
+          "rate": 0.32
+        },
+        {
+          "upTo": 626350,
+          "rate": 0.35
+        },
+        {
+          "upTo": null,
+          "rate": 0.37
+        }
+      ],
+      "socialRate": 0.0765,
+      "socialCap": 176100,
+      "localRate": 0.088
+    },
+    "costs": {
+      "housing": {
+        "roommate": 1650,
+        "studio": 2550,
+        "oneBed": 3300
+      },
+      "groceries": 510,
+      "transit": 100,
+      "car": 780,
+      "utilities": 220,
+      "dining": 560
+    }
+  },
+  {
+    "id": "seattle",
+    "name": "Seattle",
+    "country": "United States",
+    "countryCode": "US",
+    "region": "US",
+    "currency": "USD",
+    "symbol": "$",
+    "medianSalary": 120000,
+    "tagline": "Zero state income tax boosts net pay despite Pacific Northwest rents.",
+    "tax": {
+      "standardDeduction": 15000,
+      "brackets": [
+        {
+          "upTo": 11925,
+          "rate": 0.1
+        },
+        {
+          "upTo": 48475,
+          "rate": 0.12
+        },
+        {
+          "upTo": 103350,
+          "rate": 0.22
+        },
+        {
+          "upTo": 197300,
+          "rate": 0.24
+        },
+        {
+          "upTo": 250525,
+          "rate": 0.32
+        },
+        {
+          "upTo": 626350,
+          "rate": 0.35
+        },
+        {
+          "upTo": null,
+          "rate": 0.37
+        }
+      ],
+      "socialRate": 0.0765,
+      "socialCap": 176100,
+      "localRate": 0
+    },
+    "costs": {
+      "housing": {
+        "roommate": 1250,
+        "studio": 1850,
+        "oneBed": 2350
+      },
+      "groceries": 460,
+      "transit": 108,
+      "car": 640,
+      "utilities": 195,
+      "dining": 470
+    }
+  },
+  {
+    "id": "austin",
+    "name": "Austin",
+    "country": "United States",
+    "countryCode": "US",
+    "region": "US",
+    "currency": "USD",
+    "symbol": "$",
+    "medianSalary": 95000,
+    "tagline": "No state income tax and moderate apartments, though car ownership is common.",
+    "tax": {
+      "standardDeduction": 15000,
+      "brackets": [
+        {
+          "upTo": 11925,
+          "rate": 0.1
+        },
+        {
+          "upTo": 48475,
+          "rate": 0.12
+        },
+        {
+          "upTo": 103350,
+          "rate": 0.22
+        },
+        {
+          "upTo": 197300,
+          "rate": 0.24
+        },
+        {
+          "upTo": 250525,
+          "rate": 0.32
+        },
+        {
+          "upTo": 626350,
+          "rate": 0.35
+        },
+        {
+          "upTo": null,
+          "rate": 0.37
+        }
+      ],
+      "socialRate": 0.0765,
+      "socialCap": 176100,
+      "localRate": 0
+    },
+    "costs": {
+      "housing": {
+        "roommate": 980,
+        "studio": 1450,
+        "oneBed": 1780
+      },
+      "groceries": 400,
+      "transit": 45,
+      "car": 580,
+      "utilities": 215,
+      "dining": 410
+    }
+  },
+  {
+    "id": "dc",
+    "name": "Washington, D.C.",
+    "country": "United States",
+    "countryCode": "US",
+    "region": "US",
+    "currency": "USD",
+    "symbol": "$",
+    "medianSalary": 105000,
+    "tagline": "Strong public-sector and consulting pay with extensive rail transit.",
+    "tax": {
+      "standardDeduction": 15000,
+      "brackets": [
+        {
+          "upTo": 11925,
+          "rate": 0.1
+        },
+        {
+          "upTo": 48475,
+          "rate": 0.12
+        },
+        {
+          "upTo": 103350,
+          "rate": 0.22
+        },
+        {
+          "upTo": 197300,
+          "rate": 0.24
+        },
+        {
+          "upTo": 250525,
+          "rate": 0.32
+        },
+        {
+          "upTo": 626350,
+          "rate": 0.35
+        },
+        {
+          "upTo": null,
+          "rate": 0.37
+        }
+      ],
+      "socialRate": 0.0765,
+      "socialCap": 176100,
+      "localRate": 0.072
+    },
+    "costs": {
+      "housing": {
+        "roommate": 1300,
+        "studio": 1950,
+        "oneBed": 2450
+      },
+      "groceries": 450,
+      "transit": 120,
+      "car": 660,
+      "utilities": 190,
+      "dining": 460
+    }
+  },
+  {
+    "id": "boston",
+    "name": "Boston",
+    "country": "United States",
+    "countryCode": "US",
+    "region": "US",
+    "currency": "USD",
+    "symbol": "$",
+    "medianSalary": 110000,
+    "tagline": "Biotech and university hub with walkable neighborhoods and tight housing stock.",
+    "tax": {
+      "standardDeduction": 15000,
+      "brackets": [
+        {
+          "upTo": 11925,
+          "rate": 0.1
+        },
+        {
+          "upTo": 48475,
+          "rate": 0.12
+        },
+        {
+          "upTo": 103350,
+          "rate": 0.22
+        },
+        {
+          "upTo": 197300,
+          "rate": 0.24
+        },
+        {
+          "upTo": 250525,
+          "rate": 0.32
+        },
+        {
+          "upTo": 626350,
+          "rate": 0.35
+        },
+        {
+          "upTo": null,
+          "rate": 0.37
+        }
+      ],
+      "socialRate": 0.0765,
+      "socialCap": 176100,
+      "localRate": 0.05
+    },
+    "costs": {
+      "housing": {
+        "roommate": 1450,
+        "studio": 2300,
+        "oneBed": 2950
+      },
+      "groceries": 470,
+      "transit": 90,
+      "car": 690,
+      "utilities": 230,
+      "dining": 480
+    }
+  },
+  {
+    "id": "chicago",
+    "name": "Chicago",
+    "country": "United States",
+    "countryCode": "US",
+    "region": "US",
+    "currency": "USD",
+    "symbol": "$",
+    "medianSalary": 95000,
+    "tagline": "Big-city transit and finance/tech jobs at significantly lower rent than the coasts.",
+    "tax": {
+      "standardDeduction": 15000,
+      "brackets": [
+        {
+          "upTo": 11925,
+          "rate": 0.1
+        },
+        {
+          "upTo": 48475,
+          "rate": 0.12
+        },
+        {
+          "upTo": 103350,
+          "rate": 0.22
+        },
+        {
+          "upTo": 197300,
+          "rate": 0.24
+        },
+        {
+          "upTo": 250525,
+          "rate": 0.32
+        },
+        {
+          "upTo": 626350,
+          "rate": 0.35
+        },
+        {
+          "upTo": null,
+          "rate": 0.37
+        }
+      ],
+      "socialRate": 0.0765,
+      "socialCap": 176100,
+      "localRate": 0.0495
+    },
+    "costs": {
+      "housing": {
+        "roommate": 1050,
+        "studio": 1650,
+        "oneBed": 2100
+      },
+      "groceries": 420,
+      "transit": 75,
+      "car": 630,
+      "utilities": 185,
+      "dining": 430
+    }
+  },
+  {
+    "id": "denver",
+    "name": "Denver",
+    "country": "United States",
+    "countryCode": "US",
+    "region": "US",
+    "currency": "USD",
+    "symbol": "$",
+    "medianSalary": 92000,
+    "tagline": "Flat state income tax and growing aerospace/software job market.",
+    "tax": {
+      "standardDeduction": 15000,
+      "brackets": [
+        {
+          "upTo": 11925,
+          "rate": 0.1
+        },
+        {
+          "upTo": 48475,
+          "rate": 0.12
+        },
+        {
+          "upTo": 103350,
+          "rate": 0.22
+        },
+        {
+          "upTo": 197300,
+          "rate": 0.24
+        },
+        {
+          "upTo": 250525,
+          "rate": 0.32
+        },
+        {
+          "upTo": 626350,
+          "rate": 0.35
+        },
+        {
+          "upTo": null,
+          "rate": 0.37
+        }
+      ],
+      "socialRate": 0.0765,
+      "socialCap": 176100,
+      "localRate": 0.044
+    },
+    "costs": {
+      "housing": {
+        "roommate": 1020,
+        "studio": 1550,
+        "oneBed": 1920
+      },
+      "groceries": 415,
+      "transit": 88,
+      "car": 590,
+      "utilities": 180,
+      "dining": 415
+    }
+  },
+  {
+    "id": "la",
+    "name": "Los Angeles",
+    "country": "United States",
+    "countryCode": "US",
+    "region": "US",
+    "currency": "USD",
+    "symbol": "$",
+    "medianSalary": 102000,
+    "tagline": "Massive media and engineering economy where driving adds meaningful monthly cost.",
+    "tax": {
+      "standardDeduction": 15000,
+      "brackets": [
+        {
+          "upTo": 11925,
+          "rate": 0.1
+        },
+        {
+          "upTo": 48475,
+          "rate": 0.12
+        },
+        {
+          "upTo": 103350,
+          "rate": 0.22
+        },
+        {
+          "upTo": 197300,
+          "rate": 0.24
+        },
+        {
+          "upTo": 250525,
+          "rate": 0.32
+        },
+        {
+          "upTo": 626350,
+          "rate": 0.35
+        },
+        {
+          "upTo": null,
+          "rate": 0.37
+        }
+      ],
+      "socialRate": 0.0765,
+      "socialCap": 176100,
+      "localRate": 0.082
+    },
+    "costs": {
+      "housing": {
+        "roommate": 1350,
+        "studio": 1980,
+        "oneBed": 2550
+      },
+      "groceries": 465,
+      "transit": 72,
+      "car": 720,
+      "utilities": 205,
+      "dining": 495
+    }
+  },
+  {
+    "id": "miami",
+    "name": "Miami",
+    "country": "United States",
+    "countryCode": "US",
+    "region": "US",
+    "currency": "USD",
+    "symbol": "$",
+    "medianSalary": 88000,
+    "tagline": "No state income tax, though coastal rents and auto insurance run high.",
+    "tax": {
+      "standardDeduction": 15000,
+      "brackets": [
+        {
+          "upTo": 11925,
+          "rate": 0.1
+        },
+        {
+          "upTo": 48475,
+          "rate": 0.12
+        },
+        {
+          "upTo": 103350,
+          "rate": 0.22
+        },
+        {
+          "upTo": 197300,
+          "rate": 0.24
+        },
+        {
+          "upTo": 250525,
+          "rate": 0.32
+        },
+        {
+          "upTo": 626350,
+          "rate": 0.35
+        },
+        {
+          "upTo": null,
+          "rate": 0.37
+        }
+      ],
+      "socialRate": 0.0765,
+      "socialCap": 176100,
+      "localRate": 0
+    },
+    "costs": {
+      "housing": {
+        "roommate": 1200,
+        "studio": 1950,
+        "oneBed": 2480
+      },
+      "groceries": 440,
+      "transit": 112,
+      "car": 700,
+      "utilities": 210,
+      "dining": 470
+    }
+  },
+  {
+    "id": "atlanta",
+    "name": "Atlanta",
+    "country": "United States",
+    "countryCode": "US",
+    "region": "US",
+    "currency": "USD",
+    "symbol": "$",
+    "medianSalary": 88000,
+    "tagline": "Major corporate headquarters hub with relatively accessible apartments.",
+    "tax": {
+      "standardDeduction": 15000,
+      "brackets": [
+        {
+          "upTo": 11925,
+          "rate": 0.1
+        },
+        {
+          "upTo": 48475,
+          "rate": 0.12
+        },
+        {
+          "upTo": 103350,
+          "rate": 0.22
+        },
+        {
+          "upTo": 197300,
+          "rate": 0.24
+        },
+        {
+          "upTo": 250525,
+          "rate": 0.32
+        },
+        {
+          "upTo": 626350,
+          "rate": 0.35
+        },
+        {
+          "upTo": null,
+          "rate": 0.37
+        }
+      ],
+      "socialRate": 0.0765,
+      "socialCap": 176100,
+      "localRate": 0.0539
+    },
+    "costs": {
+      "housing": {
+        "roommate": 950,
+        "studio": 1480,
+        "oneBed": 1790
+      },
+      "groceries": 400,
+      "transit": 95,
+      "car": 590,
+      "utilities": 190,
+      "dining": 395
+    }
+  },
+  {
+    "id": "raleigh",
+    "name": "Raleigh",
+    "country": "United States",
+    "countryCode": "US",
+    "region": "US",
+    "currency": "USD",
+    "symbol": "$",
+    "medianSalary": 90000,
+    "tagline": "Research Triangle salaries with strong leftover savings potential.",
+    "tax": {
+      "standardDeduction": 15000,
+      "brackets": [
+        {
+          "upTo": 11925,
+          "rate": 0.1
+        },
+        {
+          "upTo": 48475,
+          "rate": 0.12
+        },
+        {
+          "upTo": 103350,
+          "rate": 0.22
+        },
+        {
+          "upTo": 197300,
+          "rate": 0.24
+        },
+        {
+          "upTo": 250525,
+          "rate": 0.32
+        },
+        {
+          "upTo": 626350,
+          "rate": 0.35
+        },
+        {
+          "upTo": null,
+          "rate": 0.37
+        }
+      ],
+      "socialRate": 0.0765,
+      "socialCap": 176100,
+      "localRate": 0.0425
+    },
+    "costs": {
+      "housing": {
+        "roommate": 880,
+        "studio": 1350,
+        "oneBed": 1620
+      },
+      "groceries": 390,
+      "transit": 40,
+      "car": 550,
+      "utilities": 180,
+      "dining": 375
+    }
+  },
+  {
+    "id": "london",
+    "name": "London",
+    "country": "United Kingdom",
+    "countryCode": "GB",
+    "region": "Europe",
+    "currency": "GBP",
+    "symbol": "£",
+    "medianSalary": 62000,
+    "tagline": "Global finance and software center with high Zone 1–3 rents and transit fares.",
+    "tax": {
+      "standardDeduction": 12570,
+      "brackets": [
+        {
+          "upTo": 37700,
+          "rate": 0.2
+        },
+        {
+          "upTo": 112570,
+          "rate": 0.4
+        },
+        {
+          "upTo": null,
+          "rate": 0.45
+        }
+      ],
+      "socialRate": 0.08,
+      "socialCap": 50270,
+      "localRate": 0
+    },
+    "costs": {
+      "housing": {
+        "roommate": 1050,
+        "studio": 1650,
+        "oneBed": 2150
+      },
+      "groceries": 310,
+      "transit": 175,
+      "car": 540,
+      "utilities": 210,
+      "dining": 360
+    }
+  },
+  {
+    "id": "lisbon",
+    "name": "Lisbon",
+    "country": "Portugal",
+    "countryCode": "PT",
+    "region": "Europe",
+    "currency": "EUR",
+    "symbol": "€",
+    "medianSalary": 38000,
+    "tagline": "Popular remote-work hub with modest transit and groceries but rising central rents.",
+    "tax": {
+      "standardDeduction": 4350,
+      "brackets": [
+        {
+          "upTo": 16000,
+          "rate": 0.2
+        },
+        {
+          "upTo": 35000,
+          "rate": 0.3
+        },
+        {
+          "upTo": 75000,
+          "rate": 0.4
+        },
+        {
+          "upTo": null,
+          "rate": 0.48
+        }
+      ],
+      "socialRate": 0.11,
+      "socialCap": null,
+      "localRate": 0
+    },
+    "costs": {
+      "housing": {
+        "roommate": 650,
+        "studio": 1100,
+        "oneBed": 1420
+      },
+      "groceries": 260,
+      "transit": 40,
+      "car": 420,
+      "utilities": 135,
+      "dining": 270
+    }
+  },
+  {
+    "id": "berlin",
+    "name": "Berlin",
+    "country": "Germany",
+    "countryCode": "DE",
+    "region": "Europe",
+    "currency": "EUR",
+    "symbol": "€",
+    "medianSalary": 64000,
+    "tagline": "Strong European startup scene with affordable Deutschlandticket rail transit.",
+    "tax": {
+      "standardDeduction": 12096,
+      "brackets": [
+        {
+          "upTo": 17000,
+          "rate": 0.18
+        },
+        {
+          "upTo": 55000,
+          "rate": 0.31
+        },
+        {
+          "upTo": 250000,
+          "rate": 0.42
+        },
+        {
+          "upTo": null,
+          "rate": 0.45
+        }
+      ],
+      "socialRate": 0.195,
+      "socialCap": 90600,
+      "localRate": 0
+    },
+    "costs": {
+      "housing": {
+        "roommate": 720,
+        "studio": 1150,
+        "oneBed": 1480
+      },
+      "groceries": 290,
+      "transit": 58,
+      "car": 450,
+      "utilities": 220,
+      "dining": 300
+    }
+  },
+  {
+    "id": "amsterdam",
+    "name": "Amsterdam",
+    "country": "Netherlands",
+    "countryCode": "NL",
+    "region": "Europe",
+    "currency": "EUR",
+    "symbol": "€",
+    "medianSalary": 68000,
+    "tagline": "Bike-first international hub with high housing demand and progressive taxation.",
+    "tax": {
+      "standardDeduction": 8000,
+      "brackets": [
+        {
+          "upTo": 38000,
+          "rate": 0.358
+        },
+        {
+          "upTo": 75500,
+          "rate": 0.375
+        },
+        {
+          "upTo": null,
+          "rate": 0.495
+        }
+      ],
+      "socialRate": 0.04,
+      "socialCap": 66000,
+      "localRate": 0
+    },
+    "costs": {
+      "housing": {
+        "roommate": 980,
+        "studio": 1580,
+        "oneBed": 2050
+      },
+      "groceries": 320,
+      "transit": 105,
+      "car": 540,
+      "utilities": 215,
+      "dining": 350
+    }
+  },
+  {
+    "id": "zurich",
+    "name": "Zurich",
+    "country": "Switzerland",
+    "countryCode": "CH",
+    "region": "Europe",
+    "currency": "CHF",
+    "symbol": "CHF ",
+    "medianSalary": 118000,
+    "tagline": "Very high gross salaries and low taxes produce strong surplus despite steep prices.",
+    "tax": {
+      "standardDeduction": 12000,
+      "brackets": [
+        {
+          "upTo": 40000,
+          "rate": 0.09
+        },
+        {
+          "upTo": 90000,
+          "rate": 0.16
+        },
+        {
+          "upTo": 180000,
+          "rate": 0.24
+        },
+        {
+          "upTo": null,
+          "rate": 0.31
+        }
+      ],
+      "socialRate": 0.064,
+      "socialCap": 148200,
+      "localRate": 0.025
+    },
+    "costs": {
+      "housing": {
+        "roommate": 1150,
+        "studio": 1850,
+        "oneBed": 2450
+      },
+      "groceries": 520,
+      "transit": 88,
+      "car": 680,
+      "utilities": 220,
+      "dining": 560
+    }
+  },
+  {
+    "id": "dublin",
+    "name": "Dublin",
+    "country": "Ireland",
+    "countryCode": "IE",
+    "region": "Europe",
+    "currency": "EUR",
+    "symbol": "€",
+    "medianSalary": 66000,
+    "tagline": "European tech headquarters hub facing tight rental availability.",
+    "tax": {
+      "standardDeduction": 9000,
+      "brackets": [
+        {
+          "upTo": 44000,
+          "rate": 0.2
+        },
+        {
+          "upTo": null,
+          "rate": 0.4
+        }
+      ],
+      "socialRate": 0.08,
+      "socialCap": null,
+      "localRate": 0
+    },
+    "costs": {
+      "housing": {
+        "roommate": 980,
+        "studio": 1620,
+        "oneBed": 2100
+      },
+      "groceries": 310,
+      "transit": 110,
+      "car": 510,
+      "utilities": 200,
+      "dining": 340
+    }
+  },
+  {
+    "id": "madrid",
+    "name": "Madrid",
+    "country": "Spain",
+    "countryCode": "ES",
+    "region": "Europe",
+    "currency": "EUR",
+    "symbol": "€",
+    "medianSalary": 44000,
+    "tagline": "Extensive metro network and approachable dining costs in a major European capital.",
+    "tax": {
+      "standardDeduction": 5550,
+      "brackets": [
+        {
+          "upTo": 20200,
+          "rate": 0.21
+        },
+        {
+          "upTo": 35200,
+          "rate": 0.29
+        },
+        {
+          "upTo": 60000,
+          "rate": 0.36
+        },
+        {
+          "upTo": null,
+          "rate": 0.45
+        }
+      ],
+      "socialRate": 0.0645,
+      "socialCap": 56646,
+      "localRate": 0
+    },
+    "costs": {
+      "housing": {
+        "roommate": 650,
+        "studio": 1080,
+        "oneBed": 1380
+      },
+      "groceries": 270,
+      "transit": 55,
+      "car": 430,
+      "utilities": 155,
+      "dining": 290
+    }
+  },
+  {
+    "id": "paris",
+    "name": "Paris",
+    "country": "France",
+    "countryCode": "FR",
+    "region": "Europe",
+    "currency": "EUR",
+    "symbol": "€",
+    "medianSalary": 58000,
+    "tagline": "Dense transit-rich metropolis where compact apartments keep car costs optional.",
+    "tax": {
+      "standardDeduction": 11294,
+      "brackets": [
+        {
+          "upTo": 17500,
+          "rate": 0.11
+        },
+        {
+          "upTo": 71000,
+          "rate": 0.3
+        },
+        {
+          "upTo": 165000,
+          "rate": 0.41
+        },
+        {
+          "upTo": null,
+          "rate": 0.45
+        }
+      ],
+      "socialRate": 0.18,
+      "socialCap": 120000,
+      "localRate": 0
+    },
+    "costs": {
+      "housing": {
+        "roommate": 880,
+        "studio": 1280,
+        "oneBed": 1680
+      },
+      "groceries": 340,
+      "transit": 88,
+      "car": 520,
+      "utilities": 185,
+      "dining": 370
+    }
+  },
+  {
+    "id": "stockholm",
+    "name": "Stockholm",
+    "country": "Sweden",
+    "countryCode": "SE",
+    "region": "Europe",
+    "currency": "SEK",
+    "symbol": "kr ",
+    "medianSalary": 580000,
+    "tagline": "Nordic engineering hub with strong public services and high municipal tax.",
+    "tax": {
+      "standardDeduction": 40000,
+      "brackets": [
+        {
+          "upTo": 598500,
+          "rate": 0.31
+        },
+        {
+          "upTo": null,
+          "rate": 0.51
+        }
+      ],
+      "socialRate": 0.07,
+      "socialCap": 615000,
+      "localRate": 0
+    },
+    "costs": {
+      "housing": {
+        "roommate": 8200,
+        "studio": 13200,
+        "oneBed": 16800
+      },
+      "groceries": 3600,
+      "transit": 1020,
+      "car": 5600,
+      "utilities": 1400,
+      "dining": 3400
+    }
+  },
+  {
+    "id": "warsaw",
+    "name": "Warsaw",
+    "country": "Poland",
+    "countryCode": "PL",
+    "region": "Europe",
+    "currency": "PLN",
+    "symbol": "zł ",
+    "medianSalary": 168000,
+    "tagline": "Fast-growing Central European tech hub with competitive rent-to-income ratios.",
+    "tax": {
+      "standardDeduction": 30000,
+      "brackets": [
+        {
+          "upTo": 90000,
+          "rate": 0.12
+        },
+        {
+          "upTo": null,
+          "rate": 0.32
+        }
+      ],
+      "socialRate": 0.137,
+      "socialCap": 234720,
+      "localRate": 0.04
+    },
+    "costs": {
+      "housing": {
+        "roommate": 2100,
+        "studio": 3350,
+        "oneBed": 4300
+      },
+      "groceries": 1150,
+      "transit": 110,
+      "car": 1850,
+      "utilities": 780,
+      "dining": 1200
+    }
+  },
+  {
+    "id": "prague",
+    "name": "Prague",
+    "country": "Czechia",
+    "countryCode": "CZ",
+    "region": "Europe",
+    "currency": "CZK",
+    "symbol": "Kč ",
+    "medianSalary": 1100000,
+    "tagline": "Low flat personal income tax rate and reliable tram/metro network.",
+    "tax": {
+      "standardDeduction": 120000,
+      "brackets": [
+        {
+          "upTo": 1582812,
+          "rate": 0.15
+        },
+        {
+          "upTo": null,
+          "rate": 0.23
+        }
+      ],
+      "socialRate": 0.116,
+      "socialCap": 2110416,
+      "localRate": 0
+    },
+    "costs": {
+      "housing": {
+        "roommate": 13500,
+        "studio": 21500,
+        "oneBed": 27500
+      },
+      "groceries": 7500,
+      "transit": 550,
+      "car": 11200,
+      "utilities": 4800,
+      "dining": 7200
+    }
+  },
+  {
+    "id": "tokyo",
+    "name": "Tokyo",
+    "country": "Japan",
+    "countryCode": "JP",
+    "region": "Asia-Pacific",
+    "currency": "JPY",
+    "symbol": "¥",
+    "medianSalary": 7800000,
+    "tagline": "World-class rail network and surprisingly approachable compact apartment rents.",
+    "tax": {
+      "standardDeduction": 1800000,
+      "brackets": [
+        {
+          "upTo": 1950000,
+          "rate": 0.05
+        },
+        {
+          "upTo": 3300000,
+          "rate": 0.1
+        },
+        {
+          "upTo": 6950000,
+          "rate": 0.2
+        },
+        {
+          "upTo": 9000000,
+          "rate": 0.23
+        },
+        {
+          "upTo": 18000000,
+          "rate": 0.33
+        },
+        {
+          "upTo": null,
+          "rate": 0.4
+        }
+      ],
+      "socialRate": 0.145,
+      "socialCap": 10000000,
+      "localRate": 0.08
+    },
+    "costs": {
+      "housing": {
+        "roommate": 82000,
+        "studio": 115000,
+        "oneBed": 165000
+      },
+      "groceries": 48000,
+      "transit": 13000,
+      "car": 72000,
+      "utilities": 22000,
+      "dining": 45000
+    }
+  },
+  {
+    "id": "osaka",
+    "name": "Osaka",
+    "country": "Japan",
+    "countryCode": "JP",
+    "region": "Asia-Pacific",
+    "currency": "JPY",
+    "symbol": "¥",
+    "medianSalary": 6400000,
+    "tagline": "Lower housing and food costs than Tokyo with strong Kansai rail connections.",
+    "tax": {
+      "standardDeduction": 1800000,
+      "brackets": [
+        {
+          "upTo": 1950000,
+          "rate": 0.05
+        },
+        {
+          "upTo": 3300000,
+          "rate": 0.1
+        },
+        {
+          "upTo": 6950000,
+          "rate": 0.2
+        },
+        {
+          "upTo": 9000000,
+          "rate": 0.23
+        },
+        {
+          "upTo": 18000000,
+          "rate": 0.33
+        },
+        {
+          "upTo": null,
+          "rate": 0.4
+        }
+      ],
+      "socialRate": 0.145,
+      "socialCap": 10000000,
+      "localRate": 0.08
+    },
+    "costs": {
+      "housing": {
+        "roommate": 62000,
+        "studio": 84000,
+        "oneBed": 118000
+      },
+      "groceries": 43000,
+      "transit": 11500,
+      "car": 64000,
+      "utilities": 20000,
+      "dining": 38000
+    }
+  },
+  {
+    "id": "singapore",
+    "name": "Singapore",
+    "country": "Singapore",
+    "countryCode": "SG",
+    "region": "Asia-Pacific",
+    "currency": "SGD",
+    "symbol": "S$",
+    "medianSalary": 96000,
+    "tagline": "Low personal income tax and affordable hawker dining offset high private rents.",
+    "tax": {
+      "standardDeduction": 20000,
+      "brackets": [
+        {
+          "upTo": 20000,
+          "rate": 0.035
+        },
+        {
+          "upTo": 60000,
+          "rate": 0.07
+        },
+        {
+          "upTo": 100000,
+          "rate": 0.115
+        },
+        {
+          "upTo": 140000,
+          "rate": 0.15
+        },
+        {
+          "upTo": 220000,
+          "rate": 0.19
+        },
+        {
+          "upTo": null,
+          "rate": 0.22
+        }
+      ],
+      "socialRate": 0,
+      "socialCap": null,
+      "localRate": 0
+    },
+    "costs": {
+      "housing": {
+        "roommate": 1450,
+        "studio": 2650,
+        "oneBed": 3450
+      },
+      "groceries": 480,
+      "transit": 128,
+      "car": 1650,
+      "utilities": 210,
+      "dining": 520
+    }
+  },
+  {
+    "id": "sydney",
+    "name": "Sydney",
+    "country": "Australia",
+    "countryCode": "AU",
+    "region": "Asia-Pacific",
+    "currency": "AUD",
+    "symbol": "A$",
+    "medianSalary": 118000,
+    "tagline": "High Australian wages balanced by steep harbor-city rental prices.",
+    "tax": {
+      "standardDeduction": 18200,
+      "brackets": [
+        {
+          "upTo": 26800,
+          "rate": 0.16
+        },
+        {
+          "upTo": 116800,
+          "rate": 0.3
+        },
+        {
+          "upTo": 171800,
+          "rate": 0.37
+        },
+        {
+          "upTo": null,
+          "rate": 0.45
+        }
+      ],
+      "socialRate": 0.02,
+      "socialCap": null,
+      "localRate": 0
+    },
+    "costs": {
+      "housing": {
+        "roommate": 1450,
+        "studio": 2350,
+        "oneBed": 3050
+      },
+      "groceries": 580,
+      "transit": 215,
+      "car": 860,
+      "utilities": 270,
+      "dining": 580
+    }
+  },
+  {
+    "id": "melbourne",
+    "name": "Melbourne",
+    "country": "Australia",
+    "countryCode": "AU",
+    "region": "Asia-Pacific",
+    "currency": "AUD",
+    "symbol": "A$",
+    "medianSalary": 108000,
+    "tagline": "Similar Australian salary scale to Sydney with noticeably lower apartment rents.",
+    "tax": {
+      "standardDeduction": 18200,
+      "brackets": [
+        {
+          "upTo": 26800,
+          "rate": 0.16
+        },
+        {
+          "upTo": 116800,
+          "rate": 0.3
+        },
+        {
+          "upTo": 171800,
+          "rate": 0.37
+        },
+        {
+          "upTo": null,
+          "rate": 0.45
+        }
+      ],
+      "socialRate": 0.02,
+      "socialCap": null,
+      "localRate": 0
+    },
+    "costs": {
+      "housing": {
+        "roommate": 1180,
+        "studio": 1880,
+        "oneBed": 2420
+      },
+      "groceries": 540,
+      "transit": 190,
+      "car": 810,
+      "utilities": 260,
+      "dining": 530
+    }
+  },
+  {
+    "id": "seoul",
+    "name": "Seoul",
+    "country": "South Korea",
+    "countryCode": "KR",
+    "region": "Asia-Pacific",
+    "currency": "KRW",
+    "symbol": "₩",
+    "medianSalary": 68000000,
+    "tagline": "Efficient subway system and competitive dining costs in an electronics powerhouse.",
+    "tax": {
+      "standardDeduction": 14000000,
+      "brackets": [
+        {
+          "upTo": 14000000,
+          "rate": 0.06
+        },
+        {
+          "upTo": 50000000,
+          "rate": 0.15
+        },
+        {
+          "upTo": 88000000,
+          "rate": 0.24
+        },
+        {
+          "upTo": 150000000,
+          "rate": 0.35
+        },
+        {
+          "upTo": null,
+          "rate": 0.4
+        }
+      ],
+      "socialRate": 0.094,
+      "socialCap": 74000000,
+      "localRate": 0.015
+    },
+    "costs": {
+      "housing": {
+        "roommate": 680000,
+        "studio": 1050000,
+        "oneBed": 1520000
+      },
+      "groceries": 480000,
+      "transit": 70000,
+      "car": 650000,
+      "utilities": 210000,
+      "dining": 450000
+    }
+  },
+  {
+    "id": "auckland",
+    "name": "Auckland",
+    "country": "New Zealand",
+    "countryCode": "NZ",
+    "region": "Asia-Pacific",
+    "currency": "NZD",
+    "symbol": "NZ$",
+    "medianSalary": 95000,
+    "tagline": "Straightforward income tax brackets with coastal lifestyle and island grocery prices.",
+    "tax": {
+      "standardDeduction": 0,
+      "brackets": [
+        {
+          "upTo": 15600,
+          "rate": 0.105
+        },
+        {
+          "upTo": 53500,
+          "rate": 0.175
+        },
+        {
+          "upTo": 78100,
+          "rate": 0.3
+        },
+        {
+          "upTo": 180000,
+          "rate": 0.33
+        },
+        {
+          "upTo": null,
+          "rate": 0.39
+        }
+      ],
+      "socialRate": 0.016,
+      "socialCap": 142283,
+      "localRate": 0
+    },
+    "costs": {
+      "housing": {
+        "roommate": 1120,
+        "studio": 1780,
+        "oneBed": 2250
+      },
+      "groceries": 590,
+      "transit": 205,
+      "car": 760,
+      "utilities": 250,
+      "dining": 490
+    }
+  },
+  {
+    "id": "hk",
+    "name": "Hong Kong",
+    "country": "Hong Kong",
+    "countryCode": "HK",
+    "region": "Asia-Pacific",
+    "currency": "HKD",
+    "symbol": "HK$",
+    "medianSalary": 540000,
+    "tagline": "Capped 15% salaries tax and ultra-fast transit paired with high rent per square foot.",
+    "tax": {
+      "standardDeduction": 132000,
+      "brackets": [
+        {
+          "upTo": 50000,
+          "rate": 0.02
+        },
+        {
+          "upTo": 100000,
+          "rate": 0.06
+        },
+        {
+          "upTo": 150000,
+          "rate": 0.1
+        },
+        {
+          "upTo": 200000,
+          "rate": 0.14
+        },
+        {
+          "upTo": null,
+          "rate": 0.17
+        }
+      ],
+      "socialRate": 0.05,
+      "socialCap": 360000,
+      "localRate": 0
+    },
+    "costs": {
+      "housing": {
+        "roommate": 9500,
+        "studio": 15500,
+        "oneBed": 20500
+      },
+      "groceries": 3600,
+      "transit": 620,
+      "car": 8200,
+      "utilities": 1550,
+      "dining": 3800
+    }
+  },
+  {
+    "id": "toronto",
+    "name": "Toronto",
+    "country": "Canada",
+    "countryCode": "CA",
+    "region": "Americas",
+    "currency": "CAD",
+    "symbol": "C$",
+    "medianSalary": 98000,
+    "tagline": "Canada's largest finance and engineering market with high downtown condo rents.",
+    "tax": {
+      "standardDeduction": 15705,
+      "brackets": [
+        {
+          "upTo": 51446,
+          "rate": 0.2005
+        },
+        {
+          "upTo": 102894,
+          "rate": 0.2965
+        },
+        {
+          "upTo": 150000,
+          "rate": 0.4341
+        },
+        {
+          "upTo": 220000,
+          "rate": 0.4835
+        },
+        {
+          "upTo": null,
+          "rate": 0.5353
+        }
+      ],
+      "socialRate": 0.076,
+      "socialCap": 73200,
+      "localRate": 0
+    },
+    "costs": {
+      "housing": {
+        "roommate": 1300,
+        "studio": 2050,
+        "oneBed": 2520
+      },
+      "groceries": 490,
+      "transit": 156,
+      "car": 810,
+      "utilities": 195,
+      "dining": 470
+    }
+  },
+  {
+    "id": "vancouver",
+    "name": "Vancouver",
+    "country": "Canada",
+    "countryCode": "CA",
+    "region": "Americas",
+    "currency": "CAD",
+    "symbol": "C$",
+    "medianSalary": 96000,
+    "tagline": "Pacific coast tech corridor with SkyTrain transit and tight rental supply.",
+    "tax": {
+      "standardDeduction": 15705,
+      "brackets": [
+        {
+          "upTo": 47937,
+          "rate": 0.2006
+        },
+        {
+          "upTo": 95875,
+          "rate": 0.282
+        },
+        {
+          "upTo": 150000,
+          "rate": 0.407
+        },
+        {
+          "upTo": 220000,
+          "rate": 0.458
+        },
+        {
+          "upTo": null,
+          "rate": 0.535
+        }
+      ],
+      "socialRate": 0.076,
+      "socialCap": 73200,
+      "localRate": 0
+    },
+    "costs": {
+      "housing": {
+        "roommate": 1350,
+        "studio": 2150,
+        "oneBed": 2680
+      },
+      "groceries": 500,
+      "transit": 145,
+      "car": 820,
+      "utilities": 170,
+      "dining": 480
+    }
+  },
+  {
+    "id": "montreal",
+    "name": "Montreal",
+    "country": "Canada",
+    "countryCode": "CA",
+    "region": "Americas",
+    "currency": "CAD",
+    "symbol": "C$",
+    "medianSalary": 84000,
+    "tagline": "Bilingual AI and gaming hub with significantly lower rent than Toronto or Vancouver.",
+    "tax": {
+      "standardDeduction": 15705,
+      "brackets": [
+        {
+          "upTo": 51780,
+          "rate": 0.265
+        },
+        {
+          "upTo": 103545,
+          "rate": 0.36
+        },
+        {
+          "upTo": 126000,
+          "rate": 0.45
+        },
+        {
+          "upTo": null,
+          "rate": 0.533
+        }
+      ],
+      "socialRate": 0.08,
+      "socialCap": 73200,
+      "localRate": 0
+    },
+    "costs": {
+      "housing": {
+        "roommate": 860,
+        "studio": 1380,
+        "oneBed": 1750
+      },
+      "groceries": 460,
+      "transit": 100,
+      "car": 720,
+      "utilities": 165,
+      "dining": 430
+    }
+  },
+  {
+    "id": "cdmx",
+    "name": "Mexico City",
+    "country": "Mexico",
+    "countryCode": "MX",
+    "region": "Americas",
+    "currency": "MXN",
+    "symbol": "MX$",
+    "medianSalary": 600000,
+    "tagline": "North American time-zone alignment with vibrant neighborhoods and low transit cost.",
+    "tax": {
+      "standardDeduction": 0,
+      "brackets": [
+        {
+          "upTo": 186000,
+          "rate": 0.11
+        },
+        {
+          "upTo": 380000,
+          "rate": 0.21
+        },
+        {
+          "upTo": 900000,
+          "rate": 0.3
+        },
+        {
+          "upTo": null,
+          "rate": 0.35
+        }
+      ],
+      "socialRate": 0.03,
+      "socialCap": 900000,
+      "localRate": 0
+    },
+    "costs": {
+      "housing": {
+        "roommate": 10500,
+        "studio": 16500,
+        "oneBed": 22500
+      },
+      "groceries": 6200,
+      "transit": 650,
+      "car": 9800,
+      "utilities": 2400,
+      "dining": 7000
+    }
+  },
+  {
+    "id": "saopaulo",
+    "name": "Sao Paulo",
+    "country": "Brazil",
+    "countryCode": "BR",
+    "region": "Americas",
+    "currency": "BRL",
+    "symbol": "R$",
+    "medianSalary": 168000,
+    "tagline": "Latin America's financial capital with strong local purchasing power for senior roles.",
+    "tax": {
+      "standardDeduction": 28500,
+      "brackets": [
+        {
+          "upTo": 34000,
+          "rate": 0.075
+        },
+        {
+          "upTo": 45000,
+          "rate": 0.15
+        },
+        {
+          "upTo": 56000,
+          "rate": 0.225
+        },
+        {
+          "upTo": null,
+          "rate": 0.275
+        }
+      ],
+      "socialRate": 0.11,
+      "socialCap": 93400,
+      "localRate": 0
+    },
+    "costs": {
+      "housing": {
+        "roommate": 2100,
+        "studio": 3400,
+        "oneBed": 4500
+      },
+      "groceries": 1450,
+      "transit": 280,
+      "car": 2500,
+      "utilities": 680,
+      "dining": 1550
+    }
+  }
+]
