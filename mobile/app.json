@@ -1,0 +1,30 @@
+{
+  "expo": {
+    "name": "Real Pay Atlas",
+    "slug": "real-pay-atlas",
+    "version": "1.0.0",
+    "description": "Compare what a paycheck actually buys across 36 global cities after taxes, rent, living costs, and currency exchange. Made by Farbod Yekta.",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0f172a"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.clayfolks.realpayatlas"
+    },
+    "android": {
+      "package": "com.clayfolks.realpayatlas",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icon.png",
+        "backgroundColor": "#0f172a"
+      }
+    },
+    "web": {
+      "favicon": "./assets/icon.png"
+    }
+  }
+}
