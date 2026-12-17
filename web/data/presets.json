@@ -1,0 +1,154 @@
+[
+  {
+    "id": "new-grad-nyc-vs-austin",
+    "title": "New Grad NYC vs. Remote Austin",
+    "subtitle": "High coastal salary against zero state income tax and lower Texas rent.",
+    "offerA": {
+      "cityId": "nyc",
+      "salary": 125000
+    },
+    "offerB": {
+      "cityId": "austin",
+      "salary": 105000
+    },
+    "lifestyle": {
+      "housing": "roommate",
+      "commute": "transit",
+      "dining": "balanced",
+      "savingsTargetUsd": 2000
+    }
+  },
+  {
+    "id": "us-remote-vs-lisbon",
+    "title": "US Remote vs. Lisbon",
+    "subtitle": "Comparing a Washington, D.C. salary against a European coastal lifestyle.",
+    "offerA": {
+      "cityId": "dc",
+      "salary": 110000
+    },
+    "offerB": {
+      "cityId": "lisbon",
+      "salary": 58000
+    },
+    "lifestyle": {
+      "housing": "oneBed",
+      "commute": "transit",
+      "dining": "balanced",
+      "savingsTargetUsd": 1500
+    }
+  },
+  {
+    "id": "london-vs-toronto",
+    "title": "London vs. Toronto",
+    "subtitle": "Two major Commonwealth finance and tech hubs head-to-head.",
+    "offerA": {
+      "cityId": "london",
+      "salary": 75000
+    },
+    "offerB": {
+      "cityId": "toronto",
+      "salary": 120000
+    },
+    "lifestyle": {
+      "housing": "oneBed",
+      "commute": "transit",
+      "dining": "balanced",
+      "savingsTargetUsd": 1500
+    }
+  },
+  {
+    "id": "seattle-vs-tokyo",
+    "title": "Seattle vs. Tokyo",
+    "subtitle": "No-income-tax Pacific Northwest vs. Tokyo's compact rents and rail.",
+    "offerA": {
+      "cityId": "seattle",
+      "salary": 135000
+    },
+    "offerB": {
+      "cityId": "tokyo",
+      "salary": 11000000
+    },
+    "lifestyle": {
+      "housing": "studio",
+      "commute": "transit",
+      "dining": "balanced",
+      "savingsTargetUsd": 2500
+    }
+  },
+  {
+    "id": "sf-vs-zurich",
+    "title": "San Francisco vs. Zurich",
+    "subtitle": "The world's two highest-paying engineering markets side by side.",
+    "offerA": {
+      "cityId": "sf",
+      "salary": 175000
+    },
+    "offerB": {
+      "cityId": "zurich",
+      "salary": 145000
+    },
+    "lifestyle": {
+      "housing": "oneBed",
+      "commute": "transit",
+      "dining": "balanced",
+      "savingsTargetUsd": 3500
+    }
+  },
+  {
+    "id": "boston-vs-berlin",
+    "title": "Boston vs. Berlin",
+    "subtitle": "East Coast biotech pay vs. Berlin's lower rent and transit pass.",
+    "offerA": {
+      "cityId": "boston",
+      "salary": 120000
+    },
+    "offerB": {
+      "cityId": "berlin",
+      "salary": 78000
+    },
+    "lifestyle": {
+      "housing": "oneBed",
+      "commute": "transit",
+      "dining": "cook",
+      "savingsTargetUsd": 1800
+    }
+  },
+  {
+    "id": "chicago-vs-singapore",
+    "title": "Chicago vs. Singapore",
+    "subtitle": "Midwest value vs. Singapore's low personal tax rate and high rent.",
+    "offerA": {
+      "cityId": "chicago",
+      "salary": 115000
+    },
+    "offerB": {
+      "cityId": "singapore",
+      "salary": 130000
+    },
+    "lifestyle": {
+      "housing": "oneBed",
+      "commute": "transit",
+      "dining": "balanced",
+      "savingsTargetUsd": 2200
+    }
+  },
+  {
+    "id": "denver-vs-sydney",
+    "title": "Denver vs. Sydney",
+    "subtitle": "Mountain West outdoors vs. Australia's harbor-city compensation.",
+    "offerA": {
+      "cityId": "denver",
+      "salary": 105000
+    },
+    "offerB": {
+      "cityId": "sydney",
+      "salary": 140000
+    },
+    "lifestyle": {
+      "housing": "oneBed",
+      "commute": "car",
+      "dining": "balanced",
+      "savingsTargetUsd": 1600
+    }
+  }
+]
