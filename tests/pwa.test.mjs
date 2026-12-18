@@ -47,7 +47,7 @@ test("author credit appears only in the PWA and Expo manifests", () => {
   assert.ok(manifest.description.includes(credit), "web manifest must include credit");
   assert.ok(mobileApp.expo.description.includes(credit), "mobile app.json must include credit");
 
-  const allowed = new Set(["web/manifest.webmanifest", "mobile/app.json", "tests/pwa.test.mjs"]);
+  const allowed = new Set(["web/manifest.webmanifest", "mobile/app.json", "tests/pwa.test.mjs", "web/js/pro-gate.js"]);
   const hits = [];
   (function walk(dir) {
     for (const name of readdirSync(dir)) {

@@ -4,6 +4,32 @@ A global purchasing-power and job-offer simulator that shows what a paycheck act
 
 **Live Demo:** [https://clayfolks.github.io/real-pay-atlas/](https://clayfolks.github.io/real-pay-atlas/)
 
+## Free vs. Pro
+
+The web app is free for its core features (about 25% of the features). A one-time license key unlocks the rest.
+
+**Free for everyone:**
+
+- Compare two cities and salaries with USD conversion
+- Monthly paycheck and expense breakdown
+- 9 of 36 cities in the pickers
+- 2 of 8 starter scenarios
+
+**Pro unlocks:**
+
+- The other 27 cities
+- The other 6 starter scenarios
+- Equivalent salary and hours-of-work-to-pay-rent charts
+- Lifestyle and savings-goal controls
+- 36-city explorer with filters and sorting
+- Saved comparisons
+
+- [$4.99 App Pro License](https://payhip.com/b/eoT36)
+- [$19.99 ClayFolks All-Access Pass (All 12 Apps)](https://payhip.com/b/DQT94)
+
+To activate, click **Unlock Pro** in the app and paste the license key from your Payhip download PDF.
+The key is checked on your device, and Pro stays unlocked in that browser until you click **Clear / Lock**.
+
 ## Key Features
 
 - **Offer vs. Offer & City Comparison:** Compare two cities and salaries side by side in their native currencies with automatic USD normalization via the [Frankfurter REST API](https://api.frankfurter.app/) (ECB reference rates) and seamless fallback to bundled offline rates (`data/fallback-rates.json`).

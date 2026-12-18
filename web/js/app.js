@@ -10,6 +10,19 @@ import { fetchLiveRates } from "./fx.js";
 
 const STORAGE_KEY = "real-pay-atlas-saved-v1";
 
+/* ---------- Free vs Pro ----------
+ * Free: compare two cities and salaries with USD conversion, monthly breakdown, 9 of 36 cities, 2 of 8 starter scenarios.
+ * Pro (license key): the other 27 cities, the other 6 scenarios, equivalent salary and rent-hours charts,
+ * lifestyle and savings controls, the 36-city explorer, and saved comparisons.
+ */
+const FREE_CITY_IDS = ["nyc", "austin", "dc", "lisbon", "london", "tokyo", "toronto", "chicago", "berlin"];
+const FREE_PRESET_COUNT = 2;
+const gate = window.ClayFolksGate;
+let pro = null;
+function isPro() { return !!(pro && pro.isUnlocked()); }
+function cityLocked(id) { return !isPro() && !FREE_CITY_IDS.includes(id); }
+function unlock(feature) { if (pro) pro.requirePro(feature); }
+
 const state = {
   cities: [],
   presets: [],
@@ -109,7 +122,7 @@ function populateCitySelects() {
     .map((reg) => {
       const opts = state.cities
         .filter((c) => c.region === reg)
-        .map((c) => `<option value="${esc(c.id)}">${esc(c.name)} (${esc(c.currency)})</option>`)
+        .map((c) => `<option value="${esc(c.id)}">${esc(c.name)} (${esc(c.currency)})${cityLocked(c.id) ? " · 🔒 Pro" : ""}</option>`)
         .join("");
       return `<optgroup label="${esc(reg)}">${opts}</optgroup>`;
     })
@@ -565,12 +578,13 @@ function renderExplorer() {
 
 function renderSaved() {
   $("presets-grid").innerHTML = state.presets
-    .map((p) => {
+    .map((p, i) => {
       const cA = getCity(p.offerA.cityId);
       const cB = getCity(p.offerB.cityId);
+      const locked = !isPro() && i >= FREE_PRESET_COUNT;
       return `
-        <button type="button" class="preset-card" data-preset="${esc(p.id)}">
-          <span class="preset-title">${esc(p.title)}</span>
+        <button type="button" class="preset-card${locked ? " cf-locked-item" : ""}" data-preset="${esc(p.id)}"${locked ? ' data-cf-locked="1" data-cf-feature="More starter scenarios"' : ""}>
+          <span class="preset-title">${esc(p.title)}${locked ? " " + gate.pill : ""}</span>
           <span class="preset-sub">${esc(p.subtitle)}</span>
           <span class="preset-meta num">${esc(cA.name)} ${esc(formatMoney(p.offerA.salary, cA.currency, cA.symbol))} vs. ${esc(cB.name)} ${esc(formatMoney(p.offerB.salary, cB.currency, cB.symbol))}</span>
         </button>
@@ -619,8 +633,58 @@ function setTab(tabName) {
   }
 }
 
+function applyGating() {
+  const locked = !isPro();
+  document.querySelectorAll(".nav-tab").forEach((btn) => {
+    const tab = btn.getAttribute("data-tab");
+    if (gate) gate.markTab(btn, locked && (tab === "charts" || tab === "explorer"));
+  });
+  const bar = $("lifestyle-bar");
+  if (bar && gate) {
+    let note = bar.querySelector(":scope > .cf-lifestyle-lock");
+    if (locked && !note) {
+      note = document.createElement("div");
+      note.className = "cf-lifestyle-lock cf-lock-note";
+      note.innerHTML = '<span data-cf-locked="1" data-cf-feature="Lifestyle and savings controls" role="button" tabindex="0" style="cursor:pointer">Lifestyle &amp; savings controls ' +
+        gate.pill + ' · using the default 1-bedroom, transit, balanced lifestyle</span>';
+      bar.appendChild(note);
+    }
+    if (!locked && note) note.remove();
+    if (locked) gate.overlay(bar, "Lifestyle and savings controls", "Housing, commute, dining and monthly savings-goal controls.");
+    else gate.removeOverlay(bar);
+  }
+  const saveBtn = $("save-compare-btn");
+  if (saveBtn && gate) {
+    saveBtn.toggleAttribute("data-cf-locked", locked);
+    if (locked) saveBtn.setAttribute("data-cf-feature", "Saved comparisons");
+    gate.markTab(saveBtn, locked);
+  }
+  const savedSection = $("saved-list") && $("saved-list").closest("section.card");
+  if (savedSection && gate) {
+    let panel = savedSection.querySelector(":scope > .cf-saved-lock");
+    if (locked && !panel) {
+      panel = document.createElement("div");
+      panel.className = "cf-saved-lock";
+      panel.innerHTML = gate.panel("Saved comparisons are part of Pro", "Bookmark offer matchups and reload them later.");
+      savedSection.appendChild(panel);
+    }
+    if (!locked && panel) panel.remove();
+    $("saved-list").hidden = locked;
+    const clearBtn = $("clear-saved-btn");
+    if (clearBtn) clearBtn.hidden = locked;
+  }
+  if (locked && (state.tab === "charts" || state.tab === "explorer")) setTab("compare");
+  if (locked && (cityLocked(state.cityA) || cityLocked(state.cityB))) {
+    if (cityLocked(state.cityA)) state.cityA = "nyc";
+    if (cityLocked(state.cityB)) state.cityB = "austin";
+    $("city-a").value = state.cityA;
+    $("city-b").value = state.cityB;
+  }
+}
+
 function renderAll() {
   if (!state.cities.length || !state.fx) return;
+  applyGating();
   const cityA = getCity(state.cityA);
   const cityB = getCity(state.cityB);
   const cmp = compareOffers(cityA, state.salaryA, cityB, state.salaryB, state.lifestyle, state.fx.rates);
@@ -632,18 +696,50 @@ function renderAll() {
 
 function bindEvents() {
   document.querySelectorAll(".nav-tab").forEach((btn) => {
-    btn.addEventListener("click", () => setTab(btn.getAttribute("data-tab")));
+    btn.addEventListener("click", () => {
+      const tab = btn.getAttribute("data-tab");
+      if (!isPro() && (tab === "charts" || tab === "explorer")) {
+        unlock(tab === "charts" ? "Equivalent salary and charts" : "The 36-city explorer");
+        return;
+      }
+      setTab(tab);
+    });
+  });
+
+  // Locked Pro controls and items open the Unlock Pro modal.
+  document.addEventListener("click", (e) => {
+    const el = e.target.closest && e.target.closest("[data-cf-locked]");
+    if (el && !isPro()) {
+      e.preventDefault();
+      e.stopPropagation();
+      unlock(el.getAttribute("data-cf-feature") || "This");
+    }
+  }, true);
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    const el = e.target.closest && e.target.closest('[data-cf-locked][role="button"]');
+    if (el && !isPro()) { e.preventDefault(); unlock(el.getAttribute("data-cf-feature") || "This"); }
   });
 
   $("fx-refresh-btn").addEventListener("click", () => refreshFx(true));
 
   $("city-a").addEventListener("change", (e) => {
+    if (cityLocked(e.target.value)) {
+      e.target.value = state.cityA;
+      unlock("More cities");
+      return;
+    }
     state.cityA = e.target.value;
     state.salaryA = getCity(state.cityA).medianSalary;
     renderAll();
   });
 
   $("city-b").addEventListener("change", (e) => {
+    if (cityLocked(e.target.value)) {
+      e.target.value = state.cityB;
+      unlock("More cities");
+      return;
+    }
     state.cityB = e.target.value;
     state.salaryB = getCity(state.cityB).medianSalary;
     renderAll();
@@ -691,6 +787,7 @@ function bindEvents() {
   });
 
   $("save-compare-btn").addEventListener("click", () => {
+    if (!isPro()) { unlock("Saved comparisons"); return; }
     const cA = getCity(state.cityA);
     const cB = getCity(state.cityB);
     const rawLabel = $("save-name-input").value.trim();
@@ -756,6 +853,7 @@ function bindEvents() {
     if (!card) return;
     const preset = state.presets.find((p) => p.id === card.getAttribute("data-preset"));
     if (!preset) return;
+    if (!isPro() && state.presets.indexOf(preset) >= FREE_PRESET_COUNT) { unlock("More starter scenarios"); return; }
     state.cityA = preset.offerA.cityId;
     state.salaryA = preset.offerA.salary;
     state.cityB = preset.offerB.cityId;
@@ -805,11 +903,28 @@ function bindEvents() {
 
   window.addEventListener("hashchange", () => {
     const hash = location.hash.replace("#", "");
-    if (hash) setTab(hash);
+    if (!hash) return;
+    if (!isPro() && (hash === "charts" || hash === "explorer")) {
+      setTab("compare");
+      unlock(hash === "charts" ? "Equivalent salary and charts" : "The 36-city explorer");
+      return;
+    }
+    setTab(hash);
   });
 }
 
 async function init() {
+  if (window.ClayFolksPro && window.ClayFolksProConfig) {
+    const cfg = window.ClayFolksProConfig;
+    pro = window.ClayFolksPro.init({
+      app: cfg.slug, buyAppUrl: cfg.buyAppUrl, buyAllUrl: cfg.buyAllUrl,
+      freeLabel: "Free · 9 of 36 cities",
+      onChange: function () {
+        populateCitySelects();
+        renderAll();
+      }
+    });
+  }
   loadSaved();
   const [citiesRes, presetsRes, ratesRes] = await Promise.all([
     fetch("data/cities.json"),
@@ -834,7 +949,7 @@ async function init() {
   updateFxBadge();
 
   const initialHash = location.hash.replace("#", "");
-  if (initialHash) setTab(initialHash);
+  if (initialHash && !(!isPro() && (initialHash === "charts" || initialHash === "explorer"))) setTab(initialHash);
 
   renderAll();
   refreshFx(false);

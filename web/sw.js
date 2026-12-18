@@ -1,5 +1,5 @@
 /* Real Pay Atlas service worker: app shell cache-first, JSON data network-first. */
-const VERSION = "real-pay-atlas-v1";
+const VERSION = "real-pay-atlas-v2";
 const SHELL = [
   "./",
   "index.html",
@@ -7,6 +7,7 @@ const SHELL = [
   "js/calc.js",
   "js/fx.js",
   "js/app.js",
+  "js/pro-gate.js",
   "data/cities.json",
   "data/presets.json",
   "data/fallback-rates.json",
