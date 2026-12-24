@@ -11,6 +11,8 @@ import {
   evaluateOffer,
   equivalentSalary,
   compareOffers,
+  buildWaterfallSteps,
+  formatComparisonSummary,
   formatMoney,
 } from "../web/js/calc.js";
 
@@ -90,4 +92,24 @@ test("compareOffers reports winner and savings target pass/gap status", () => {
   assert.equal(typeof cmp.offerA.passesTarget, "boolean");
   assert.equal(typeof cmp.offerB.passesTarget, "boolean");
   assert.equal(formatMoney(-1250, "USD", "$"), "-$1,250");
+});
+
+test("remote commute mode sets monthly transport cost to zero", () => {
+  const nyc = cities.find((c) => c.id === "nyc");
+  const remoteExp = monthlyExpenses(nyc, { housing: "oneBed", commute: "remote", dining: "balanced" });
+  const transitExp = monthlyExpenses(nyc, { housing: "oneBed", commute: "transit", dining: "balanced" });
+  assert.equal(remoteExp.transport, 0);
+  assert.ok(remoteExp.total < transitExp.total);
+});
+
+test("buildWaterfallSteps and formatComparisonSummary produce structured outputs", () => {
+  const nyc = cities.find((c) => c.id === "nyc");
+  const austin = cities.find((c) => c.id === "austin");
+  const cmp = compareOffers(nyc, 130000, austin, 110000, { housing: "oneBed", commute: "remote", dining: "balanced" }, { USD: 1 });
+  const steps = buildWaterfallSteps(cmp.offerA);
+  assert.equal(steps.length, 6);
+  assert.equal(steps[0].label, "Gross");
+  assert.equal(steps[3].value, 0);
+  const summary = formatComparisonSummary(cmp);
+  assert.ok(summary.includes(nyc.name) && summary.includes(austin.name));
 });

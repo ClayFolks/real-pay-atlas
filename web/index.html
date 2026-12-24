@@ -24,6 +24,7 @@
       <div class="fx-cluster">
         <span id="fx-badge" class="fx-badge fx-loading" title="Currency exchange rate source">Loading FX…</span>
         <button id="fx-refresh-btn" class="btn-ghost btn-sm" type="button" aria-label="Refresh exchange rates">Refresh FX</button>
+        <button id="theme-toggle" class="btn-ghost btn-sm" type="button" title="Toggle light / dark theme" aria-label="Toggle theme">◐</button>
       </div>
     </div>
     <nav class="container nav-tabs" aria-label="Main sections">
@@ -48,6 +49,7 @@
       <div class="lifestyle-group">
         <label class="control-label">Commute</label>
         <div class="segmented" role="group" aria-label="Commute mode" data-control="commute">
+          <button type="button" data-value="remote">Remote</button>
           <button type="button" data-value="transit" class="active">Transit</button>
           <button type="button" data-value="car">Car</button>
         </div>
@@ -120,6 +122,21 @@
 
       <!-- Verdict Banner -->
       <section class="card verdict-card" id="verdict-card"></section>
+
+      <!-- Tax & Cost-of-Living Waterfall Chart -->
+      <section class="card waterfall-card">
+        <div class="card-head-row">
+          <div>
+            <h2 class="section-title">Tax &amp; Cost-of-Living Waterfall (Monthly USD)</h2>
+            <p class="section-sub">How gross monthly pay steps down through taxes, housing, commute, and living costs to true leftover cash</p>
+          </div>
+          <div class="export-cluster">
+            <button id="copy-summary-btn" class="btn-ghost btn-sm" type="button">Copy Summary</button>
+            <button id="export-csv-btn" class="btn-ghost btn-sm" type="button">Export CSV</button>
+          </div>
+        </div>
+        <div id="waterfall-wrap" class="waterfall-grid"></div>
+      </section>
 
       <!-- Itemized Monthly Cost Table -->
       <section class="card table-card">

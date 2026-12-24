@@ -19,7 +19,7 @@ export const DINING_MULTIPLIERS = {
 export function normalizeLifestyle(input) {
   const src = input || {};
   const housing = ["roommate", "studio", "oneBed"].includes(src.housing) ? src.housing : DEFAULT_LIFESTYLE.housing;
-  const commute = ["transit", "car"].includes(src.commute) ? src.commute : DEFAULT_LIFESTYLE.commute;
+  const commute = ["remote", "transit", "car"].includes(src.commute) ? src.commute : DEFAULT_LIFESTYLE.commute;
   const dining = ["cook", "balanced", "dineOut"].includes(src.dining) ? src.dining : DEFAULT_LIFESTYLE.dining;
   const rawTarget = Number(src.savingsTargetUsd);
   const savingsTargetUsd = Number.isFinite(rawTarget) && rawTarget >= 0 ? Math.round(rawTarget) : DEFAULT_LIFESTYLE.savingsTargetUsd;
@@ -87,7 +87,7 @@ export function monthlyExpenses(city, lifestyle) {
   const mult = DINING_MULTIPLIERS[ls.dining];
   const housing = city.costs.housing[ls.housing];
   const groceries = Math.round(city.costs.groceries * mult.groceries);
-  const transport = ls.commute === "car" ? city.costs.car : city.costs.transit;
+  const transport = ls.commute === "remote" ? 0 : ls.commute === "car" ? city.costs.car : city.costs.transit;
   const utilities = city.costs.utilities;
   const dining = Math.round(city.costs.dining * mult.dining);
   const total = housing + groceries + transport + utilities + dining;
@@ -235,4 +235,34 @@ export function formatPct(rate, decimals = 1) {
   const val = Number(rate);
   if (!Number.isFinite(val)) return "0%";
   return (val * 100).toFixed(decimals) + "%";
+}
+
+export function buildWaterfallSteps(offer) {
+  const gross = Math.round(offer.monthlyGrossUsd);
+  const tax = Math.round(offer.monthlyTaxUsd);
+  const housing = Math.round(offer.expensesUsd.housing);
+  const transport = Math.round(offer.expensesUsd.transport);
+  const living = Math.round(offer.expensesUsd.groceries + offer.expensesUsd.utilities + offer.expensesUsd.dining);
+  const leftover = Math.round(offer.monthlyLeftoverUsd);
+  return [
+    { label: "Gross", value: gross, kind: "start" },
+    { label: "Taxes", value: -tax, kind: "drop" },
+    { label: "Housing", value: -housing, kind: "drop" },
+    { label: "Commute", value: transport ? -transport : 0, kind: "drop" },
+    { label: "Living", value: -living, kind: "drop" },
+    { label: "Leftover", value: leftover, kind: leftover >= 0 ? "end-pos" : "end-neg" },
+  ];
+}
+
+export function formatComparisonSummary(cmp) {
+  const a = cmp.offerA, b = cmp.offerB;
+  const win = cmp.summary.winner === "tie"
+    ? "Essentially tied"
+    : (cmp.summary.winner === "A" ? a.cityName : b.cityName) + " leads by " + formatUsd(Math.abs(cmp.summary.monthlyDiffUsd)) + "/mo (" + formatUsd(Math.abs(cmp.summary.annualDiffUsd)) + "/yr)";
+  return [
+    "Real Pay Atlas Comparison (" + cmp.lifestyle.housing + " · " + cmp.lifestyle.commute + " · " + cmp.lifestyle.dining + ")",
+    "Offer A: " + a.cityName + " — " + formatMoney(a.annualGrossLocal, a.currency, a.symbol) + " gross -> " + formatUsd(a.monthlyLeftoverUsd) + "/mo leftover (" + formatPct(a.effectiveTaxRate) + " tax)",
+    "Offer B: " + b.cityName + " — " + formatMoney(b.annualGrossLocal, b.currency, b.symbol) + " gross -> " + formatUsd(b.monthlyLeftoverUsd) + "/mo leftover (" + formatPct(b.effectiveTaxRate) + " tax)",
+    "Verdict: " + win,
+  ].join("\n");
 }

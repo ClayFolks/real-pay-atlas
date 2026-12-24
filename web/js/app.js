@@ -5,6 +5,8 @@ import {
   formatMoney,
   formatUsd,
   formatPct,
+  buildWaterfallSteps,
+  formatComparisonSummary,
 } from "./calc.js";
 import { fetchLiveRates } from "./fx.js";
 
@@ -64,6 +66,50 @@ function showToast(msg) {
   el.classList.add("show");
   clearTimeout(showToast._t);
   showToast._t = setTimeout(() => el.classList.remove("show"), 2600);
+}
+
+function renderWaterfallSvg(offer, accent) {
+  const steps = buildWaterfallSteps(offer);
+  const W = 440, H = 185, padL = 16, padR = 16, padT = 22, padB = 34;
+  const maxV = Math.max(1000, offer.monthlyGrossUsd * 1.08);
+  const barW = (W - padL - padR) / steps.length;
+  const yOf = (v) => padT + (1 - Math.max(0, v) / maxV) * (H - padT - padB);
+  const baseY = yOf(0);
+  let running = 0;
+  const elems = steps.map((s, i) => {
+    const x = padL + i * barW + 8;
+    const w = Math.max(20, barW - 16);
+    let y, h, fill, valTxt;
+    if (s.kind === "start") {
+      running = s.value;
+      y = yOf(s.value); h = Math.max(2, baseY - y); fill = accent; valTxt = formatUsd(s.value);
+    } else if (s.kind === "drop") {
+      const top = running;
+      running = Math.max(0, running + s.value);
+      y = yOf(top); h = Math.max(2, yOf(running) - y);
+      fill = s.label === "Taxes" ? "#ef4444" : s.label === "Housing" ? "#f59e0b" : "#64748b";
+      valTxt = s.value === 0 ? "$0" : "-" + formatUsd(Math.abs(s.value));
+    } else {
+      const v = Math.max(0, s.value);
+      y = yOf(v); h = Math.max(2, baseY - y);
+      fill = s.kind === "end-pos" ? "#059669" : "#dc2626";
+      valTxt = formatUsd(s.value);
+    }
+    return '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + h.toFixed(1) + '" rx="5" fill="' + fill + '"/>' +
+      '<text x="' + (x + w / 2).toFixed(1) + '" y="' + Math.max(12, y - 5).toFixed(1) + '" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--ink)">' + esc(valTxt) + '</text>' +
+      '<text x="' + (x + w / 2).toFixed(1) + '" y="' + (H - 12) + '" text-anchor="middle" font-size="10" fill="var(--ink-muted)">' + esc(s.label) + '</text>';
+  }).join("");
+  return '<svg class="wf-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Paycheck waterfall for ' + esc(offer.cityName) + '">' +
+    '<line x1="' + padL + '" y1="' + baseY.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + baseY.toFixed(1) + '" stroke="var(--border-strong)"/>' +
+    elems + '</svg>';
+}
+
+function renderWaterfalls(cmp) {
+  const wrap = $("waterfall-wrap");
+  if (!wrap) return;
+  wrap.innerHTML =
+    '<div class="wf-box"><h3><span>Offer A · ' + esc(cmp.offerA.cityName) + '</span><span class="num" style="color:var(--accent-a)">' + esc(formatUsd(cmp.offerA.monthlyLeftoverUsd)) + '/mo</span></h3>' + renderWaterfallSvg(cmp.offerA, "#0d9488") + '</div>' +
+    '<div class="wf-box"><h3><span>Offer B · ' + esc(cmp.offerB.cityName) + '</span><span class="num" style="color:var(--accent-b)">' + esc(formatUsd(cmp.offerB.monthlyLeftoverUsd)) + '/mo</span></h3>' + renderWaterfallSvg(cmp.offerB, "#2563eb") + '</div>';
 }
 
 function getCity(id) {
@@ -946,6 +992,46 @@ async function init() {
   populateCitySelects();
   syncLifestyleUI();
   bindEvents();
+  const themeBtn = $("theme-toggle");
+  try {
+    const t = localStorage.getItem("rpa.theme");
+    if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+  } catch {}
+  if (themeBtn) themeBtn.addEventListener("click", () => {
+    const cur = document.documentElement.getAttribute("data-theme");
+    const next = cur === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    try { localStorage.setItem("rpa.theme", next); } catch {}
+    showToast("Theme: " + next);
+  });
+  const copyBtn = $("copy-summary-btn");
+  if (copyBtn) copyBtn.addEventListener("click", async () => {
+    if (!state._lastCmp) return;
+    const text = formatComparisonSummary(state._lastCmp);
+    try { await navigator.clipboard.writeText(text); showToast("Copied comparison summary!"); }
+    catch { showToast("Summary ready"); }
+  });
+  const csvBtn = $("export-csv-btn");
+  if (csvBtn) csvBtn.addEventListener("click", () => {
+    if (!state._lastCmp) return;
+    const c = state._lastCmp, a = c.offerA, b = c.offerB;
+    const rows = [
+      ["Metric", a.cityName + " (USD/mo)", b.cityName + " (USD/mo)"],
+      ["Gross Pay", Math.round(a.monthlyGrossUsd), Math.round(b.monthlyGrossUsd)],
+      ["Taxes", Math.round(a.monthlyTaxUsd), Math.round(b.monthlyTaxUsd)],
+      ["Housing", Math.round(a.expensesUsd.housing), Math.round(b.expensesUsd.housing)],
+      ["Commute", Math.round(a.expensesUsd.transport), Math.round(b.expensesUsd.transport)],
+      ["Groceries + Dining + Utilities", Math.round(a.expensesUsd.groceries + a.expensesUsd.dining + a.expensesUsd.utilities), Math.round(b.expensesUsd.groceries + b.expensesUsd.dining + b.expensesUsd.utilities)],
+      ["Monthly Leftover", Math.round(a.monthlyLeftoverUsd), Math.round(b.monthlyLeftoverUsd)],
+    ].map(r => r.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(",")).join("\n");
+    const blob = new Blob([rows], { type: "text/csv;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url; link.download = "real-pay-comparison.csv";
+    document.body.appendChild(link); link.click(); link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToast("Exported comparison CSV");
+  });
   updateFxBadge();
 
   const initialHash = location.hash.replace("#", "");
